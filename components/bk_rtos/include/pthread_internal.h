@@ -15,9 +15,12 @@
 #define PTHREAD_INTERNAL_H
 #if (CONFIG_SOC_BK7256XX)
 	typedef unsigned int pthread_key_t;
+#else
+#include <sys/types.h>
 #endif
 typedef void (*pthread_destructor_t)(void*);
 
+int pthread_key_create(pthread_key_t *key, pthread_destructor_t destructor);
 int pthread_setspecific(pthread_key_t key, const void *value);
 void *pthread_getspecific(pthread_key_t key);
 #endif /*PTHREAD_INTERNAL_H*/

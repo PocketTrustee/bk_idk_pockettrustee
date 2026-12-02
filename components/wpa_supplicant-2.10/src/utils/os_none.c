@@ -11,6 +11,7 @@
  * or reference since it has example implementation of many of these functions.
  */
 
+#include <time.h>
 #include <common/bk_include.h>
 #include "bk_fake_clock.h"
 
